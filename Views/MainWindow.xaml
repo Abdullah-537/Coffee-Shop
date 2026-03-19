@@ -1,0 +1,228 @@
+<Window x:Class="CoffeeShop.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Brew &amp; Co" Height="800" Width="1320"
+        MinHeight="640" MinWidth="1080"
+        WindowStartupLocation="CenterScreen"
+        Background="#FF2B1810"
+        WindowStyle="None" AllowsTransparency="True"
+        ResizeMode="CanResizeWithGrip">
+
+    <Border CornerRadius="14" ClipToBounds="True">
+        <Border.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#FFF7F0E8" Offset="0"/>
+                <GradientStop Color="#FFEFE5D8" Offset="1"/>
+            </LinearGradientBrush>
+        </Border.Background>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="240"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- ══ SIDEBAR ══ -->
+            <Border Grid.Column="0" CornerRadius="14,0,0,14">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Color="#FF2B1810" Offset="0"/>
+                        <GradientStop Color="#FF3D2010" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+
+                <!--
+                    KEY FIX: Use a Grid with 3 rows instead of DockPanel.
+                    Row 0 = Logo (fixed height)
+                    Row 1 = Nav items in a ScrollViewer (takes all remaining space)
+                    Row 2 = User card with Sign Out (fixed height, always visible)
+                -->
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- ── ROW 0: Logo + drag ── -->
+                    <Border Grid.Row="0" MouseLeftButtonDown="TitleBar_MouseDown"
+                            Background="Transparent" Padding="20,16,16,0">
+                        <StackPanel>
+                            <!-- Window controls -->
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                <Button Content="—" Width="28" Height="26"
+                                        Background="Transparent" Foreground="#80FFFFFF"
+                                        BorderThickness="0" FontSize="12" Cursor="Hand"
+                                        Click="MinimizeBtn_Click"/>
+                                <Button Content="✕" Width="28" Height="26"
+                                        Background="Transparent" Foreground="#80FFFFFF"
+                                        BorderThickness="0" FontSize="12" Cursor="Hand"
+                                        Click="CloseBtn_Click"/>
+                            </StackPanel>
+
+                            <!-- App logo -->
+                            <Border Width="64" Height="64" CornerRadius="20"
+                                    HorizontalAlignment="Center" Margin="0,8,0,0">
+                                <Border.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                        <GradientStop Color="#FFC8720A" Offset="0"/>
+                                        <GradientStop Color="#FF9A5206" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                                <TextBlock Text="☕" FontSize="32"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"/>
+                            </Border>
+
+                            <TextBlock Text="Brew &amp; Co" FontSize="20" FontWeight="Bold"
+                                       Foreground="White"
+                                       FontFamily="{StaticResource FontDisplay}"
+                                       HorizontalAlignment="Center" Margin="0,8,0,2"/>
+
+                            <!-- Role badge -->
+                            <Border x:Name="RoleBadge" CornerRadius="10"
+                                    Padding="12,4" HorizontalAlignment="Center"
+                                    Margin="0,0,0,14">
+                                <TextBlock x:Name="TxtRoleBadge" FontSize="11"
+                                           FontWeight="Bold" Foreground="White"/>
+                            </Border>
+
+                            <!-- Divider -->
+                            <Border Height="1" Margin="20,0,20,0">
+                                <Border.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                        <GradientStop Color="Transparent" Offset="0"/>
+                                        <GradientStop Color="#40FFFFFF" Offset="0.5"/>
+                                        <GradientStop Color="Transparent" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                            </Border>
+
+                            <TextBlock Text="NAVIGATION" Foreground="#40FFFFFF"
+                                       FontSize="10" FontWeight="Bold"
+                                       Margin="12,12,0,4"
+                                       FontFamily="{StaticResource FontDisplay}"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- ── ROW 1: Nav items in ScrollViewer ── -->
+                    <ScrollViewer Grid.Row="1"
+                                  VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel Margin="12,0,12,8">
+                            <RadioButton x:Name="NavDashboard" Content="Dashboard"
+                                         Tag="📊" Style="{StaticResource NavBtn}"
+                                         IsChecked="True" Checked="Nav_Checked"/>
+                            <RadioButton x:Name="NavOrders" Content="Orders"
+                                         Tag="🧾" Style="{StaticResource NavBtn}"
+                                         Checked="Nav_Checked"/>
+                            <RadioButton x:Name="NavMenu" Content="Menu Items"
+                                         Tag="📋" Style="{StaticResource NavBtn}"
+                                         Checked="Nav_Checked"/>
+                            <RadioButton x:Name="NavCustomers" Content="Customers"
+                                         Tag="👤" Style="{StaticResource NavBtn}"
+                                         Checked="Nav_Checked"/>
+                            <RadioButton x:Name="NavEmployees" Content="Employees"
+                                         Tag="👥" Style="{StaticResource NavBtn}"
+                                         Checked="Nav_Checked"/>
+                            <RadioButton x:Name="NavInventory" Content="Inventory"
+                                         Tag="📦" Style="{StaticResource NavBtn}"
+                                         Checked="Nav_Checked"/>
+                            <RadioButton x:Name="NavReports" Content="Reports"
+                                         Tag="📈" Style="{StaticResource NavBtn}"
+                                         Checked="Nav_Checked"/>
+                            <RadioButton x:Name="NavTables" Content="Tables"
+                                         Tag="🪑" Style="{StaticResource NavBtn}"
+                                         Checked="Nav_Checked"/>
+                            <RadioButton x:Name="NavReservations" Content="Reservations"
+                                         Tag="📅" Style="{StaticResource NavBtn}"
+                                         Checked="Nav_Checked"/>
+                            <RadioButton x:Name="NavAttendance" Content="Attendance"
+                                         Tag="🕐" Style="{StaticResource NavBtn}"
+                                         Checked="Nav_Checked"/>
+                            <RadioButton x:Name="NavDiscounts" Content="Discounts"
+                                         Tag="🏷️" Style="{StaticResource NavBtn}"
+                                         Checked="Nav_Checked"/>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <!-- ── ROW 2: User card — ALWAYS VISIBLE at bottom ── -->
+                    <Border Grid.Row="2" Margin="14,0,14,16"
+                            Background="#FF3D2010" CornerRadius="12" Padding="14,12">
+                        <StackPanel>
+                            <!-- Divider above card -->
+                            <Border Height="1" Margin="0,0,0,12">
+                                <Border.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                        <GradientStop Color="Transparent" Offset="0"/>
+                                        <GradientStop Color="#20FFFFFF" Offset="0.5"/>
+                                        <GradientStop Color="Transparent" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                            </Border>
+
+                            <!-- Avatar + name -->
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                <Border Width="38" Height="38" CornerRadius="19"
+                                        Background="{StaticResource Accent}">
+                                    <TextBlock x:Name="TxtUserAvatar" Text="👤"
+                                               FontSize="18"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center"/>
+                                </Border>
+                                <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
+                                    <TextBlock x:Name="TxtUserName" FontSize="13"
+                                               FontWeight="SemiBold" Foreground="White"/>
+                                    <TextBlock x:Name="TxtUserRole" FontSize="11"
+                                               Foreground="#80FFFFFF"/>
+                                </StackPanel>
+                            </StackPanel>
+
+                            <!-- Sign Out button -->
+                            <Button Content="🚪  Sign Out" Cursor="Hand"
+                                    Background="Transparent"
+                                    Foreground="#FFCDB89A"
+                                    BorderBrush="#40FFFFFF" BorderThickness="1"
+                                    FontSize="12" Padding="0,8"
+                                    Click="LogoutBtn_Click">
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border x:Name="b"
+                                                Background="{TemplateBinding Background}"
+                                                BorderBrush="{TemplateBinding BorderBrush}"
+                                                BorderThickness="{TemplateBinding BorderThickness}"
+                                                CornerRadius="8"
+                                                Padding="{TemplateBinding Padding}">
+                                            <ContentPresenter HorizontalAlignment="Center"
+                                                              VerticalAlignment="Center"/>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="b" Property="Background"
+                                                        Value="#40FFFFFF"/>
+                                                <Setter Property="Foreground" Value="White"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Button.Template>
+                            </Button>
+                        </StackPanel>
+                    </Border>
+
+                </Grid>
+            </Border>
+
+            <!-- ══ MAIN CONTENT ══ -->
+            <Border Grid.Column="1" CornerRadius="0,14,14,0">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Color="#FFF7F0E8" Offset="0"/>
+                        <GradientStop Color="#FFEFE5D8" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+                <Frame x:Name="MainFrame" NavigationUIVisibility="Hidden"
+                       Background="Transparent"/>
+            </Border>
+
+        </Grid>
+    </Border>
+</Window>

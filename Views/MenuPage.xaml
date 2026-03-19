@@ -1,0 +1,255 @@
+<Page x:Class="CoffeeShop.Views.MenuPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="Transparent" Title="Menu Items">
+
+    <Page.Resources>
+        <Storyboard x:Key="SlideIn">
+            <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                             From="0" To="1" Duration="0:0:0.4">
+                <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+            <ThicknessAnimation Storyboard.TargetProperty="Margin"
+                                From="0,20,0,0" To="0,0,0,0" Duration="0:0:0.4">
+                <ThicknessAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></ThicknessAnimation.EasingFunction>
+            </ThicknessAnimation>
+        </Storyboard>
+    </Page.Resources>
+
+    <Grid x:Name="RootGrid" Margin="28" Opacity="0">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="320"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ══ LEFT: Items List ══ -->
+        <DockPanel Grid.Column="0" Margin="0,0,20,0">
+
+            <!-- Header -->
+            <Grid DockPanel.Dock="Top" Margin="0,0,0,18">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="Menu Items" FontSize="24" FontWeight="Bold"
+                               Foreground="{StaticResource TextPrimary}"
+                               FontFamily="{StaticResource FontDisplay}"/>
+                    <TextBlock x:Name="TxtItemCount" FontSize="12"
+                               Foreground="{StaticResource TextMuted}" Margin="0,3,0,0"/>
+                </StackPanel>
+                <Button Grid.Column="1" Content="＋  Add New Item"
+                        Style="{StaticResource BtnPrimary}" Height="42"
+                        Click="AddNew_Click" VerticalAlignment="Center"/>
+            </Grid>
+
+            <!-- Search -->
+            <Border DockPanel.Dock="Top" Background="White"
+                    BorderBrush="{StaticResource Border}" BorderThickness="1.5"
+                    CornerRadius="10" Margin="0,0,0,14" Height="46">
+                <Border.Effect>
+                    <DropShadowEffect Color="#C8720A" BlurRadius="8"
+                                      ShadowDepth="0" Opacity="0.06"/>
+                </Border.Effect>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="🔍" FontSize="14"
+                               VerticalAlignment="Center" Margin="14,0,8,0"
+                               Foreground="{StaticResource TextMuted}"/>
+                    <TextBox Grid.Column="1" x:Name="TxtSearch"
+                             Background="Transparent" BorderThickness="0"
+                             Foreground="{StaticResource TextPrimary}"
+                             CaretBrush="{StaticResource Accent}"
+                             FontSize="13" VerticalContentAlignment="Center"
+                             TextChanged="TxtSearch_TextChanged"/>
+                </Grid>
+            </Border>
+
+            <!-- Category Filter Tabs -->
+            <Border DockPanel.Dock="Top" Margin="0,0,0,14">
+                <ScrollViewer HorizontalScrollBarVisibility="Auto"
+                              VerticalScrollBarVisibility="Disabled">
+                    <StackPanel x:Name="PanelCatTabs" Orientation="Horizontal"/>
+                </ScrollViewer>
+            </Border>
+
+            <!-- DataGrid Card -->
+            <Border DockPanel.Dock="Top" Background="White"
+                    BorderBrush="{StaticResource Border}" BorderThickness="1"
+                    CornerRadius="14">
+                <Border.Effect>
+                    <DropShadowEffect Color="#C8720A" BlurRadius="20"
+                                      ShadowDepth="3" Opacity="0.08"/>
+                </Border.Effect>
+                <DataGrid x:Name="GridItems" IsReadOnly="True"
+                          SelectionChanged="GridItems_SelectionChanged"
+                          Margin="0">
+                    <DataGrid.Columns>
+                        <DataGridTemplateColumn Header="Item" Width="*">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" Margin="4,0">
+                                        <Border Width="32" Height="32" CornerRadius="8"
+                                                Background="{StaticResource AccentMuted}"
+                                                Margin="0,0,10,0">
+                                            <TextBlock x:Name="ItemEmoji" FontSize="16"
+                                                       HorizontalAlignment="Center"
+                                                       VerticalAlignment="Center"/>
+                                        </Border>
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Name}"
+                                                       Foreground="{StaticResource TextPrimary}"
+                                                       FontWeight="SemiBold" FontSize="13"/>
+                                            <TextBlock Text="{Binding Description}"
+                                                       Foreground="{StaticResource TextMuted}"
+                                                       FontSize="11" MaxWidth="200"
+                                                       TextTrimming="CharacterEllipsis"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTextColumn Header="Category"
+                            Binding="{Binding Category.Name}" Width="120"/>
+                        <DataGridTemplateColumn Header="Price" Width="100">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Border Background="{StaticResource SuccessLight}"
+                                            CornerRadius="6" Padding="8,3"
+                                            HorizontalAlignment="Left" Margin="4,0">
+                                        <TextBlock Text="{Binding Price, StringFormat=${0:F2}}"
+                                                   Foreground="{StaticResource Success}"
+                                                   FontWeight="Bold" FontSize="12"/>
+                                    </Border>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Header="Status" Width="100">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Border x:Name="StatusBadge" CornerRadius="12"
+                                            Padding="10,3" HorizontalAlignment="Left"
+                                            Margin="4,0">
+                                        <TextBlock x:Name="StatusText" FontSize="11"
+                                                   FontWeight="Bold"/>
+                                    </Border>
+                                    <DataTemplate.Triggers>
+                                        <DataTrigger Binding="{Binding IsAvailable}" Value="True">
+                                            <Setter TargetName="StatusBadge" Property="Background"
+                                                    Value="{StaticResource SuccessLight}"/>
+                                            <Setter TargetName="StatusText" Property="Text"
+                                                    Value="✓ Available"/>
+                                            <Setter TargetName="StatusText" Property="Foreground"
+                                                    Value="{StaticResource Success}"/>
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding IsAvailable}" Value="False">
+                                            <Setter TargetName="StatusBadge" Property="Background"
+                                                    Value="{StaticResource DangerLight}"/>
+                                            <Setter TargetName="StatusText" Property="Text"
+                                                    Value="✗ Hidden"/>
+                                            <Setter TargetName="StatusText" Property="Foreground"
+                                                    Value="{StaticResource Danger}"/>
+                                        </DataTrigger>
+                                    </DataTemplate.Triggers>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Border>
+        </DockPanel>
+
+        <!-- ══ RIGHT: Edit Form ══ -->
+        <Border Grid.Column="1" Background="White"
+                BorderBrush="{StaticResource Border}" BorderThickness="1"
+                CornerRadius="16">
+            <Border.Effect>
+                <DropShadowEffect Color="#C8720A" BlurRadius="24"
+                                  ShadowDepth="4" Opacity="0.1"/>
+            </Border.Effect>
+            <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="24">
+                <StackPanel>
+
+                    <!-- Form header with big emoji -->
+                    <Border Background="{StaticResource AccentMuted}"
+                            CornerRadius="14" Padding="20,18" Margin="0,0,0,22">
+                        <StackPanel HorizontalAlignment="Center">
+                            <TextBlock x:Name="TxtFormEmoji" Text="☕"
+                                       FontSize="40" HorizontalAlignment="Center"/>
+                            <TextBlock x:Name="TxtFormTitle" Text="Select an item to edit"
+                                       FontSize="14" FontWeight="Bold"
+                                       Foreground="{StaticResource AccentDark}"
+                                       FontFamily="{StaticResource FontDisplay}"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,8,0,0" TextWrapping="Wrap"
+                                       TextAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Name -->
+                    <TextBlock Text="ITEM NAME" Style="{StaticResource FieldLabel}"/>
+                    <TextBox x:Name="TxtName" Style="{StaticResource InputBox}"
+                             Margin="0,0,0,14" Height="42" FontSize="14"/>
+
+                    <!-- Category -->
+                    <TextBlock Text="CATEGORY" Style="{StaticResource FieldLabel}"/>
+                    <ComboBox x:Name="CmbCat" Style="{StaticResource InputCombo}"
+                              DisplayMemberPath="Name" Margin="0,0,0,14"/>
+
+                    <!-- Description -->
+                    <TextBlock Text="DESCRIPTION" Style="{StaticResource FieldLabel}"/>
+                    <TextBox x:Name="TxtDesc" Style="{StaticResource InputBox}"
+                             Height="76" AcceptsReturn="True" TextWrapping="Wrap"
+                             Margin="0,0,0,14"/>
+
+                    <!-- Price + Cost side by side -->
+                    <Grid Margin="0,0,0,14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="PRICE ($)" Style="{StaticResource FieldLabel}"/>
+                            <TextBox x:Name="TxtPrice" Style="{StaticResource InputBox}"
+                                     Height="42"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="COST ($)" Style="{StaticResource FieldLabel}"/>
+                            <TextBox x:Name="TxtCost" Style="{StaticResource InputBox}"
+                                     Height="42"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Available toggle -->
+                    <Border Background="{StaticResource BgPanel}"
+                            BorderBrush="{StaticResource Border}" BorderThickness="1"
+                            CornerRadius="10" Padding="16,12" Margin="0,0,0,22">
+                        <StackPanel Orientation="Horizontal">
+                            <CheckBox x:Name="ChkAvailable" IsChecked="True"
+                                      VerticalAlignment="Center" Margin="0,0,10,0"/>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="Available for ordering"
+                                           Foreground="{StaticResource TextPrimary}"
+                                           FontSize="13" FontWeight="SemiBold"/>
+                                <TextBlock Text="Show this item in the POS"
+                                           Foreground="{StaticResource TextMuted}"
+                                           FontSize="11"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Actions -->
+                    <Button Content="💾   Save Item" Style="{StaticResource BtnPrimary}"
+                            Height="46" FontSize="14" Click="Save_Click"
+                            Margin="0,0,0,10"/>
+                    <Button Content="🗑   Delete Item" Style="{StaticResource BtnDanger}"
+                            Height="40" FontSize="13" Click="Delete_Click"/>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</Page>

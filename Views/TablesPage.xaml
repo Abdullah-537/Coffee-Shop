@@ -1,0 +1,84 @@
+<Page x:Class="CoffeeShop.Views.TablesPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="{StaticResource BgDark}" Title="Tables">
+
+    <Grid Margin="28">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="280"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Left: Table Grid (Visual) -->
+        <DockPanel Grid.Column="0" Margin="0,0,20,0">
+            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal"
+                        Margin="0,0,0,14">
+                <TextBlock Text="Table Management" FontSize="22" FontWeight="Bold"
+                           Foreground="{StaticResource TextPrimary}"
+                           FontFamily="{StaticResource FontDisplay}"
+                           VerticalAlignment="Center"/>
+                <Button Content="+ Add Table" Style="{StaticResource BtnPrimary}"
+                        Click="AddNew_Click" Margin="0,0,10,0"/>
+                <Button Content="🔄 Refresh" Style="{StaticResource BtnGhost}"
+                        Click="Refresh_Click"/>
+            </StackPanel>
+
+            <!-- Legend -->
+            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal"
+                        Margin="0,0,0,14">
+                <StackPanel Orientation="Horizontal" Margin="0,0,20,0">
+                    <Border Width="14" Height="14" CornerRadius="3"
+                            Background="#27AE60"/>
+                    <TextBlock Text="Available" Foreground="{StaticResource TextSecondary}" FontSize="12" Margin="6,0,0,0"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,20,0">
+                    <Border Width="14" Height="14" CornerRadius="3"
+                            Background="#C8860A"/>
+                    <TextBlock Text="Occupied" Foreground="{StaticResource TextSecondary}" FontSize="12" Margin="6,0,0,0"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <Border Width="14" Height="14" CornerRadius="3"
+                            Background="#8B5E08"/>
+                    <TextBlock Text="Reserved" Foreground="{StaticResource TextSecondary}" FontSize="12" Margin="6,0,0,0"/>
+                </StackPanel>
+            </StackPanel>
+
+            <!-- Visual Table Grid -->
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <WrapPanel x:Name="PanelTables" Orientation="Horizontal"/>
+            </ScrollViewer>
+        </DockPanel>
+
+        <!-- Right: Form -->
+        <Border Grid.Column="1" Style="{StaticResource Card}">
+            <StackPanel>
+                <TextBlock x:Name="TxtFormTitle" Text="Table Details"
+                           FontSize="15" FontWeight="Bold"
+                           Foreground="{StaticResource TextPrimary}"
+                           FontFamily="{StaticResource FontDisplay}"
+                           Margin="0,0,0,18"/>
+
+                <TextBlock Text="TABLE NUMBER" Style="{StaticResource FieldLabel}"/>
+                <TextBox x:Name="TxtNumber" Style="{StaticResource InputBox}" Margin="0,0,0,12"/>
+
+                <TextBlock Text="CAPACITY (seats)" Style="{StaticResource FieldLabel}"/>
+                <TextBox x:Name="TxtCapacity" Style="{StaticResource InputBox}" Margin="0,0,0,12"/>
+
+                <TextBlock Text="LOCATION" Style="{StaticResource FieldLabel}"/>
+                <TextBox x:Name="TxtLocation" Style="{StaticResource InputBox}" Margin="0,0,0,12"/>
+
+                <TextBlock Text="STATUS" Style="{StaticResource FieldLabel}"/>
+                <ComboBox x:Name="CmbStatus" Style="{StaticResource InputCombo}" Margin="0,0,0,20">
+                    <ComboBoxItem Content="Available"/>
+                    <ComboBoxItem Content="Occupied"/>
+                    <ComboBoxItem Content="Reserved"/>
+                </ComboBox>
+
+                <Button Content="Save Table" Style="{StaticResource BtnPrimary}"
+                        Height="40" Click="Save_Click" Margin="0,0,0,8"/>
+                <Button Content="Delete Table" Style="{StaticResource BtnDanger}"
+                        Height="36" Click="Delete_Click"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Page>
